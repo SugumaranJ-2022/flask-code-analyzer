@@ -1,0 +1,886 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+h3 {
+    color: #34495e;
+    margin: 10px 0;
+}
+
+form#uploadForm {
+    margin: 20px 0;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #333;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Keep only these specific button styles */
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s;
+    height: 28px;
+    width: auto;
+    min-width: 90px;
+    flex-shrink: 0;
+}
+
+.upload-btn:hover {
+    background-color: #45a049;
+}
+
+.upload-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.analyze-btn {
+    margin-top: 20px;
+    background-color: #2196F3;
+    max-width: 200px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.analyze-btn:hover {
+    background-color: #1976D2;
+}
+
+#results {
+    margin-top: 30px;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.metrics, .code-structure {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.classes, .functions, .methods, .objects, .comments {
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.classes ul, .functions ul, .methods ul, .objects ul, .comments ul {
+    list-style-type: none;
+    padding-left: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 0;
+}
+
+.classes li, .functions li, .methods li, .objects li, .comments li {
+    padding: 10px;
+    margin: 5px 0;
+    background-color: #fff;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 14px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Section Colors */
+.classes { background-color: #e8f5e9; }
+.functions { background-color: #f3e5f5; }
+.methods { background-color: #e3f2fd; }
+.objects { background-color: #fff3e0; }
+.comments { background-color: #fce4ec; }
+
+.output {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+
+.error {
+    color: #dc3545;
+    padding: 15px;
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    margin: 10px 0;
+    background-color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    h2 {
+        font-size: 20px;
+    }
+    
+    h3 {
+        font-size: 18px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.imports {
+    background-color: #e8f5e9;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.imports ul {
+    list-style-type: none;
+    padding-left: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 0;
+}
+
+.imports li {
+    padding: 10px;
+    margin: 5px 0;
+    background-color: #fff;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 14px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.input-section {
+    margin-top: 0;
+}
+
+.file-input-container {
+    flex: 1;
+    margin-bottom: 0;
+    max-width: 350px;
+}
+
+.file-upload-area {
+    margin-top: 28px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+    position: relative;
+    min-height: 36px;
+    display: flex;
+    flex-direction: column;
+}
+
+.file-upload-area:hover,
+.file-upload-area.drag-over {
+    border-color: #4CAF50;
+    background-color: #f1f8e9;
+}
+
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    cursor: pointer;
+    color: #666;
+    font-size: 13px;
+    text-align: center;
+    justify-content: center;
+}
+
+.file-upload-label svg {
+    width: 16px;
+    height: 16px;
+    stroke: #4CAF50;
+}
+
+.file-upload-area input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-info {
+    padding: 8px 12px;
+    border-top: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 0 0 6px 6px;
+    display: none;
+}
+
+.file-info.show {
+    display: block;
+}
+
+.file-name {
+    color: #666;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .file-input-container {
+        max-width: 100%;
+    }
+
+    .file-upload-area {
+        margin-top: 10px;
+    }
+
+    .file-upload-label {
+        flex-direction: column;
+        padding: 15px;
+    }
+}
+
+/* Remove toggle-related styles */
+.input-toggle,
+.toggle-btn,
+.toggle-btn.active {
+    display: none;
+}
+
+/* Style the OR separator */
+.editor-section label {
+    position: relative;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.language-select {
+    flex: 0 0 250px;
+}
+
+.language-select select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+}
+
+.top-controls {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 0 0 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Add these styles for the result actions */
+.result-actions {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.action-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.action-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: #f1f1f1;
+    border-color: #999;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.action-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: #666;
+    transition: stroke 0.2s ease;
+}
+
+.action-btn:hover svg {
+    stroke: #333;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    z-index: 1000;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Show dropdown on button hover AND when hovering the dropdown itself */
+.action-btn:hover .dropdown-content,
+.dropdown-content:hover {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add padding to create hover space between button and dropdown */
+.action-btn::after {
+    content: '';
+    position: absolute;
+    height: 10px;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+}
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: #f8f9fa;
+    color: #000;
+}
+
+.dropdown-content a:first-child {
+    border-radius: 4px 4px 0 0;
+}
+
+/* .dropdown-content a:last-child {border-content: 0 0 4px 4px;} */
+
+.dropdown-content svg {
+    width: 16px;
+    height: 16px;
+    stroke: #666;
+    transition: stroke 0.2s ease;
+}
+
+.dropdown-content a:hover svg {
+    stroke: #333;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .action-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .dropdown-content {
+        position: static;
+        transform: none;
+    }
+    
+    .action-btn::after {
+        display: none;
+    }
+    
+    .action-btn:hover .dropdown-content,
+    .dropdown-content:hover {
+        transform: none;
+    }
+    
+    .dropdown-content a {
+        padding: 15px;
+    }
+}
+
+/* CodeMirror Editor Styling */
+.editor-section {
+    margin: 20px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.editor-section label {
+    display: block;
+    padding: 12px 15px;
+    background: #2c3e50;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px 8px 0 0;
+    margin: 0;
+}
+
+.CodeMirror {
+    height: calc(70vh - 200px) !important;
+    min-height: 300px;
+    font-family: 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 10px 0;
+    background-color: #282c34;
+}
+
+/* CodeMirror Theme Customization */
+.cm-s-monokai.CodeMirror {
+    border: 1px solid #1e1e1e;
+}
+
+.CodeMirror-gutters {
+    border-right: 1px solid #3a3a3a;
+    background-color: #2c3e50;
+    padding-right: 8px;
+}
+
+.CodeMirror-linenumber {
+    color: #606060;
+    padding: 0 8px;
+}
+
+.CodeMirror-cursor {
+    border-left: 2px solid #fff;
+}
+
+/* Active Line Highlight */
+.CodeMirror-activeline-background {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.CodeMirror-selected {
+    background: #3e4451 !important;
+}
+
+/* Scrollbar Styling for CodeMirror */
+.CodeMirror-scrollbar-filler {
+    background-color: transparent;
+}
+
+.CodeMirror-simplescroll-horizontal div,
+.CodeMirror-simplescroll-vertical div {
+    background-color: #4a4a4a;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .CodeMirror {
+        height: 50vh !important;
+        min-height: 200px;
+        font-size: 13px;
+    }
+
+    .editor-section label {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .CodeMirror {
+        height: 40vh !important;
+        font-size: 12px;
+    }
+}
+
+/* Add smooth transitions */
+.CodeMirror {
+    transition: all 0.3s ease;
+}
+
+/* Focus state enhancement */
+.CodeMirror.CodeMirror-focused {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+}
+
+/* Placeholder styling */
+.CodeMirror.CodeMirror-empty {
+    color: #666;
+}
+
+.editor-toolbar {
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    background: #34495e;
+    border-bottom: 1px solid #2c3e50;
+}
+
+.editor-toolbar button {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    min-width: 80px;
+    justify-content: center;
+}
+
+.editor-toolbar button.active {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.4);
+}
+
+.editor-toolbar button:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.3);
+}
+
+.editor-toolbar button svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+/* Add styles for the wrap button text */
+.editor-toolbar button span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Theme selector styling */
+.editor-toolbar select {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.editor-toolbar select:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.editor-toolbar select option {
+    background: #34495e;
+    color: white;
+}
+
+/* Add divider in toolbar */
+.editor-toolbar .divider {
+    width: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 8px;
+}
+
+/* Add transition for smoother toggle */
+.editor-toolbar button {
+    transition: all 0.2s ease;
+}
+
+/* Loading Animation Styles */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-text {
+    color: white;
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+    animation: pulse 1.5s infinite;
+}
+
+.loading-status {
+    color: #aaa;
+    font-size: 16px;
+    text-align: center;
+}
+
+.loading-progress {
+    width: 300px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+@keyframes progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Results Animation */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Make results container more attractive */
+#results {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+#results.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add hover animations to result cards */
+.metrics, .code-structure, .classes, .functions, .methods, .objects, .comments {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.metrics:hover, .code-structure:hover, .classes:hover, 
+.functions:hover, .methods:hover, .objects:hover, .comments:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Update styles for complexity metrics */
+.analysis-section.complexity {
+    background: #f8f9fa;
+    border-left: 4px solid #17a2b8;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    grid-column: 1 / -1; /* Make it span full width */
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.metric-label {
+    flex: 1;
+    color: #495057;
+    font-weight: 500;
+}
+
+.metric-value {
+    color: #2c3e50;
+    font-weight: 600;
+    margin: 0 15px;
+}
+
+.metric-info {
+    color: #17a2b8;
+    cursor: help;
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(23, 162, 184, 0.1);
+}
+
+/* Update heading styles */
+.analysis-section h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+    font-size: 1.2rem;
+}
+
